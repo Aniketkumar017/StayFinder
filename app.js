@@ -27,25 +27,20 @@ const hostRoutes = require("./routes/host.js");
 
 
 // ================= DATABASE =================
+// ================= DATABASE =================
 
 const MONGO_URL = process.env.MONGO_URL;
 
 async function main() {
-
     await mongoose.connect(MONGO_URL);
-
 }
 
 main()
     .then(() => {
-
         console.log("Connected to MongoDB");
-
     })
     .catch((err) => {
-
         console.log(err);
-
     });
 
 
