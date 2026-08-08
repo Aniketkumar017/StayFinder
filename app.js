@@ -28,7 +28,7 @@ const hostRoutes = require("./routes/host.js");
 
 // ================= DATABASE =================
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderStay";
+const MONGO_URL = process.env.MONGO_URL;
 
 async function main() {
 
@@ -84,7 +84,7 @@ app.use(
 
 const sessionConfig = {
 
-    secret: "mysupersecretcode",
+    secret: process.env.SECRET,
 
     resave: false,
 
