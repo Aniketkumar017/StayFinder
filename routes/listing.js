@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const multer = require("multer");
-const { storage } = require("../cloudConfig.js");
+const { storage } = require("../cloudconfig.js");
 const upload = multer({ storage });
 
 const wrapAsync = require("../utils/wrapAsync");
