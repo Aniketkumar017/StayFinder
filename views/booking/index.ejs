@@ -1,0 +1,309 @@
+<% layout("/layouts/boilerplate") %>
+
+```
+<!-- PAGE TITLE -->
+
+<h2 class="fw-bold mb-4">
+    My Bookings
+</h2>
+
+
+<% if(bookings.length === 0){ %>
+
+
+    <!-- NO BOOKINGS -->
+
+    <div class="text-center mt-5">
+
+        <h3>📅</h3>
+
+        <h4>
+            No bookings yet
+        </h4>
+
+        <p class="text-muted">
+            You haven't booked any stay yet.
+        </p>
+
+        <a
+            href="/listings"
+            class="btn btn-dark"
+        >
+            Explore Listings
+        </a>
+
+    </div>
+
+
+<% } else { %>
+
+
+    <!-- BOOKINGS -->
+
+    <div class="row">
+
+        <% for(let booking of bookings){ %>
+
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card h-100 shadow-sm">
+
+
+                    <!-- LISTING IMAGE -->
+
+                    <% if(
+                        booking.listing &&
+                        booking.listing.image
+                    ){ %>
+
+                        <img
+                            src="<%= booking.listing.image.url %>"
+                            class="card-img-top"
+                            style="height:220px; object-fit:cover;"
+                            alt="Listing Image"
+                        >
+
+                    <% } %>
+
+
+                    <div class="card-body">
+
+
+                        <!-- LISTING INFORMATION -->
+
+                        <% if(booking.listing){ %>
+
+
+                            <h5 class="card-title fw-bold">
+
+                                <%= booking.listing.title %>
+
+                            </h5>
+
+
+                            <p class="text-muted">
+
+                                📍
+                                <%= booking.listing.location %>,
+                                <%= booking.listing.country %>
+
+                            </p>
+
+
+                        <% } else { %>
+
+
+                            <h5 class="text-danger">
+
+                                Listing no longer available
+
+                            </h5>
+
+
+                        <% } %>
+
+
+                        <hr>
+
+
+                        <!-- BOOKING ID -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Booking ID:
+                            </strong>
+
+                            <small class="text-muted">
+
+                                <%= booking._id %>
+
+                            </small>
+
+                        </p>
+
+
+                        <!-- CHECK IN -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Check-in:
+                            </strong>
+
+                            <%= new Date(
+                                booking.checkIn
+                            ).toLocaleDateString("en-IN") %>
+
+                        </p>
+
+
+                        <!-- CHECK OUT -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Check-out:
+                            </strong>
+
+                            <%= new Date(
+                                booking.checkOut
+                            ).toLocaleDateString("en-IN") %>
+
+                        </p>
+
+
+                        <!-- GUESTS -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Guests:
+                            </strong>
+
+                            <%= booking.guests %>
+
+                        </p>
+
+
+                        <!-- TOTAL PRICE -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Total:
+                            </strong>
+
+                            <span class="fw-bold">
+
+                                ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+
+                            </span>
+
+                        </p>
+
+
+                        <!-- PAYMENT STATUS -->
+
+                        <p class="mb-2">
+
+                            <strong>
+                                Payment:
+                            </strong>
+
+
+                            <% if(booking.paymentStatus === "Paid"){ %>
+
+                                <span class="badge bg-success">
+
+                                    ✓ Paid
+
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Pending
+
+                                </span>
+
+                            <% } %>
+
+                        </p>
+
+
+                        <!-- PAYMENT METHOD -->
+
+                        <% if(booking.paymentMethod){ %>
+
+                            <p class="mb-3">
+
+                                <strong>
+                                    Method:
+                                </strong>
+
+                                <% if(
+                                    booking.paymentMethod === "UPI"
+                                ){ %>
+
+                                    📱 UPI
+
+                                <% } else if(
+                                    booking.paymentMethod === "Credit Card"
+                                ){ %>
+
+                                    💳 Credit Card
+
+                                <% } else if(
+                                    booking.paymentMethod === "Debit Card"
+                                ){ %>
+
+                                    💳 Debit Card
+
+                                <% } %>
+
+                            </p>
+
+                        <% } %>
+
+
+                        <!-- ACTION BUTTONS -->
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+
+                            <!-- VIEW LISTING -->
+
+                            <% if(booking.listing){ %>
+
+                                <a
+                                    href="/listings/<%= booking.listing._id %>"
+                                    class="btn btn-outline-dark btn-sm"
+                                >
+
+                                    View Listing
+
+                                </a>
+
+                            <% } %>
+
+
+                            <!-- CANCEL BOOKING -->
+
+                            <form
+                                action="/bookings/<%= booking._id %>?_method=DELETE"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-dark btn-sm"
+                                    onclick="return confirm('Are you sure you want to cancel this booking?')"
+                                >
+
+                                    Cancel Booking
+
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        <% } %>
+
+    </div>
+
+
+<% } %>
+```

@@ -1,0 +1,189 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+
+                    <!-- PAGE TITLE -->
+
+                    <div class="text-center mb-4">
+
+                        <div class="mb-3">
+
+                            <span style="font-size: 3rem;">
+                                🚧
+                            </span>
+
+                        </div>
+
+                        <h2 class="fw-bold mb-2">
+                            Payment Feature Under Development
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Online payment and booking confirmation
+                            are currently unavailable.
+                        </p>
+
+                    </div>
+
+
+                    <!-- LISTING INFO -->
+
+                    <div class="bg-light rounded-3 p-3 mb-4">
+
+                        <h5 class="fw-bold mb-2">
+                            <%= listing.title %>
+                        </h5>
+
+                        <p class="text-muted mb-3">
+
+                            📍
+                            <%= listing.location %>,
+                            <%= listing.country %>
+
+                        </p>
+
+
+                        <hr>
+
+
+                        <!-- CHECK-IN -->
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>
+                                Check-in
+                            </span>
+
+                            <strong>
+                                <%= new Date(checkIn).toLocaleDateString("en-IN") %>
+                            </strong>
+
+                        </div>
+
+
+                        <!-- CHECK-OUT -->
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>
+                                Check-out
+                            </span>
+
+                            <strong>
+                                <%= new Date(checkOut).toLocaleDateString("en-IN") %>
+                            </strong>
+
+                        </div>
+
+
+                        <!-- GUESTS -->
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>
+                                Guests
+                            </span>
+
+                            <strong>
+                                <%= guests %>
+                            </strong>
+
+                        </div>
+
+
+                        <!-- NIGHTS -->
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span>
+                                Nights
+                            </span>
+
+                            <strong>
+                                <%= nights %>
+                            </strong>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <!-- TOTAL -->
+
+                        <div class="d-flex justify-content-between">
+
+                            <strong>
+                                Estimated Total
+                            </strong>
+
+                            <strong class="fs-5">
+
+                                ₹<%= totalPrice.toLocaleString("en-IN") %>
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEVELOPMENT NOTICE -->
+
+                    <div class="alert alert-warning text-center mb-4">
+
+                        <div class="fw-bold mb-1">
+                            🚧 Booking Currently Unavailable
+                        </div>
+
+                        <small>
+                            We are currently working on the online
+                            payment and booking system.
+                            Your booking has not been confirmed.
+                        </small>
+
+                    </div>
+
+
+                    <!-- BACK BUTTON -->
+
+                    <a
+                        href="/listings/<%= listing._id %>"
+                        class="btn btn-dark w-100 py-2"
+                    >
+
+                        ← Back to Listing
+
+                    </a>
+
+
+                    <!-- SECURITY NOTE -->
+
+                    <div class="text-center mt-3">
+
+                        <small class="text-muted">
+
+                            🔒 Payment functionality coming soon
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

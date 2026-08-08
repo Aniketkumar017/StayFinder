@@ -1,0 +1,233 @@
+<!-- ====================================================== -->
+<!-- LOGO -->
+<!-- ====================================================== -->
+
+<a
+    class="navbar-brand fw-bold fs-3"
+    href="/listings"
+>
+    WanderStay
+</a>
+
+
+<!-- ====================================================== -->
+<!-- MOBILE TOGGLE -->
+<!-- ====================================================== -->
+
+<button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+>
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+
+<!-- ====================================================== -->
+<!-- NAVBAR CONTENT -->
+<!-- ====================================================== -->
+
+<div
+    class="collapse navbar-collapse"
+    id="navbarNav"
+>
+
+
+    <!-- ================================================== -->
+    <!-- SEARCH -->
+    <!-- ================================================== -->
+
+    <form
+        class="d-flex search-form"
+        action="/listings/search"
+        method="GET"
+    >
+
+        <input
+            class="form-control search-input"
+            type="search"
+            name="q"
+            placeholder="Search destination..."
+            required
+        >
+
+        <button
+            class="btn search-btn"
+            type="submit"
+        >
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+    </form>
+
+
+    <!-- ================================================== -->
+    <!-- NAVIGATION -->
+    <!-- ================================================== -->
+
+    <ul class="navbar-nav ms-auto align-items-center">
+
+
+        <!-- EXPLORE -->
+
+        <li class="nav-item">
+
+            <a
+                class="nav-link"
+                href="/listings"
+            >
+                Explore
+            </a>
+
+        </li>
+
+
+        <% if (currentUser) { %>
+
+
+            <!-- ================================================== -->
+            <!-- BECOME A HOST -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/listings/new"
+                >
+                    Become a Host
+                </a>
+
+            </li>
+
+
+            <!-- ================================================== -->
+            <!-- HOST DASHBOARD -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/host/dashboard"
+                >
+                    Host Dashboard
+                </a>
+
+            </li>
+
+
+            <!-- ================================================== -->
+            <!-- MY BOOKINGS -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/bookings"
+                >
+                    My Bookings
+                </a>
+
+            </li>
+
+
+            <!-- ================================================== -->
+            <!-- ADMIN DASHBOARD -->
+            <!-- ONLY ADMIN CAN SEE THIS -->
+            <!-- ================================================== -->
+
+            <% if (currentUser.role === "admin") { %>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link fw-bold"
+                        href="/admin/dashboard"
+                    >
+                        Admin Dashboard
+                    </a>
+
+                </li>
+
+            <% } %>
+
+
+            <!-- ================================================== -->
+            <!-- LOGOUT -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/logout"
+                >
+                    Logout
+                </a>
+
+            </li>
+
+
+            <!-- ================================================== -->
+            <!-- CURRENT USER -->
+            <!-- ================================================== -->
+
+            <li class="nav-item ms-2">
+
+                <span class="badge bg-dark p-2">
+
+                    👤
+                    <%= currentUser.username %>
+
+                </span>
+
+            </li>
+
+
+        <% } else { %>
+
+
+            <!-- ================================================== -->
+            <!-- SIGN UP -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/signup"
+                >
+                    Sign Up
+                </a>
+
+            </li>
+
+
+            <!-- ================================================== -->
+            <!-- LOGIN -->
+            <!-- ================================================== -->
+
+            <li class="nav-item">
+
+                <a
+                    class="nav-link"
+                    href="/login"
+                >
+                    Login
+                </a>
+
+            </li>
+
+
+        <% } %>
+
+
+    </ul>
+
+</div>

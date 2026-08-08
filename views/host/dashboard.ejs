@@ -1,0 +1,403 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Host Dashboard
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage your listings and bookings
+            </p>
+        </div>
+
+        <a
+            href="/listings/new"
+            class="btn btn-dark"
+        >
+            + Add New Listing
+        </a>
+
+    </div>
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-1">
+                        Total Listings
+                    </p>
+
+                    <h3 class="fw-bold mb-0">
+                        <%= listings.length %>
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-1">
+                        Total Bookings
+                    </p>
+
+                    <h3 class="fw-bold mb-0">
+                        <%= bookings.length %>
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-1">
+                        Confirmed Bookings
+                    </p>
+
+                    <h3 class="fw-bold mb-0">
+
+                        <%= bookings.filter(
+                            booking =>
+                                booking.paymentStatus === "Paid"
+                        ).length %>
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MY LISTINGS ================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4 class="fw-bold mb-0">
+            My Listings
+        </h4>
+
+    </div>
+
+
+    <% if(listings.length === 0){ %>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-5">
+
+            <div class="card-body text-center py-5">
+
+                <div style="font-size: 45px;">
+                    🏠
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                    No listings yet
+                </h5>
+
+                <p class="text-muted">
+                    Create your first listing and start hosting.
+                </p>
+
+                <a
+                    href="/listings/new"
+                    class="btn btn-dark"
+                >
+                    Create Listing
+                </a>
+
+            </div>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4 mb-5">
+
+            <% listings.forEach(listing => { %>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+
+                        <!-- IMAGE -->
+
+                        <% if(listing.image && listing.image.url){ %>
+
+                            <img
+                                src="<%= listing.image.url %>"
+                                class="card-img-top"
+                                alt="Listing Image"
+                                style="height:220px; object-fit:cover;"
+                            >
+
+                        <% } else { %>
+
+                            <div
+                                class="bg-light d-flex align-items-center justify-content-center"
+                                style="height:220px;"
+                            >
+                                🏠
+                            </div>
+
+                        <% } %>
+
+
+                        <!-- BODY -->
+
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold">
+                                <%= listing.title %>
+                            </h5>
+
+                            <p class="text-muted mb-2">
+
+                                📍
+                                <%= listing.location %>,
+                                <%= listing.country %>
+
+                            </p>
+
+                            <p class="fw-bold mb-3">
+
+                                ₹<%= listing.price.toLocaleString("en-IN") %>
+                                / night
+
+                            </p>
+
+
+                            <a
+                                href="/listings/<%= listing._id %>"
+                                class="btn btn-outline-dark btn-sm"
+                            >
+                                View
+                            </a>
+
+                            <a
+                                href="/listings/<%= listing._id %>/edit"
+                                class="btn btn-dark btn-sm"
+                            >
+                                Edit
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- ================= BOOKINGS ================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4 class="fw-bold mb-0">
+            Guest Bookings
+        </h4>
+
+    </div>
+
+
+    <% if(bookings.length === 0){ %>
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body text-center py-5">
+
+                <div style="font-size: 45px;">
+                    📅
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                    No bookings yet
+                </h5>
+
+                <p class="text-muted mb-0">
+                    When someone books your listing,
+                    their booking will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% bookings.forEach(booking => { %>
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                        <div class="card-body p-4">
+
+
+                            <!-- LISTING -->
+
+                            <h5 class="fw-bold mb-2">
+
+                                <% if(booking.listing){ %>
+
+                                    <%= booking.listing.title %>
+
+                                <% } else { %>
+
+                                    Listing unavailable
+
+                                <% } %>
+
+                            </h5>
+
+
+                            <hr>
+
+
+                            <!-- GUEST -->
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Guest:
+                                </strong>
+
+                                <% if(booking.user){ %>
+
+                                    <%= booking.user.username %>
+
+                                <% } else { %>
+
+                                    Unknown User
+
+                                <% } %>
+
+                            </p>
+
+
+                            <!-- CHECK IN -->
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Check-in:
+                                </strong>
+
+                                <%= new Date(
+                                    booking.checkIn
+                                ).toLocaleDateString("en-IN") %>
+
+                            </p>
+
+
+                            <!-- CHECK OUT -->
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Check-out:
+                                </strong>
+
+                                <%= new Date(
+                                    booking.checkOut
+                                ).toLocaleDateString("en-IN") %>
+
+                            </p>
+
+
+                            <!-- GUESTS -->
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Guests:
+                                </strong>
+
+                                <%= booking.guests %>
+
+                            </p>
+
+
+                            <!-- TOTAL -->
+
+                            <p class="mb-3">
+
+                                <strong>
+                                    Total:
+                                </strong>
+
+                                ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+
+                            </p>
+
+
+                            <!-- PAYMENT STATUS -->
+
+                            <% if(
+                                booking.paymentStatus === "Paid"
+                            ){ %>
+
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-warning text-dark">
+                                    Payment Pending
+                                </span>
+
+                            <% } %>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>

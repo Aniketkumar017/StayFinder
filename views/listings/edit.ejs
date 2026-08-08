@@ -1,0 +1,193 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+
+    <div class="col-lg-8 offset-lg-2">
+
+        <h3 class="mb-4 fw-bold">
+            Edit Your Listing
+        </h3>
+
+        <form
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=PUT"
+            enctype="multipart/form-data"
+            novalidate
+            class="needs-validation"
+        >
+
+            <!-- Title -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Title
+                </label>
+
+                <input
+                    type="text"
+                    name="listing[title]"
+                    class="form-control"
+                    value="<%= listing.title %>"
+                    required
+                >
+
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+
+            </div>
+
+            <!-- Description -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    class="form-control"
+                    rows="4"
+                    name="listing[description]"
+                    required
+                ><%= listing.description %></textarea>
+
+                <div class="invalid-feedback">
+                    Please enter description.
+                </div>
+
+            </div>
+
+            <!-- Current Image -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Current Image
+                </label>
+
+                <br>
+
+                <img
+                    src="<%= listing.image.url %>"
+                    alt="Current Image"
+                    class="img-fluid rounded shadow-sm mb-3"
+                    style="max-width:300px;"
+                >
+
+            </div>
+
+            <!-- Upload New Image -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Upload New Image
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    name="listing[image]"
+                    accept="image/*"
+                >
+
+                <small class="text-muted">
+                    Leave empty if you don't want to change the image.
+                </small>
+
+            </div>
+
+            <!-- Price & Country -->
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Price
+                    </label>
+
+                    <input
+                        type="number"
+                        name="listing[price]"
+                        class="form-control"
+                        value="<%= listing.price %>"
+                        required
+                    >
+
+                    <div class="invalid-feedback">
+                        Please enter a valid price.
+                    </div>
+
+                </div>
+
+                <div class="col-md-8 mb-3">
+
+                    <label class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        type="text"
+                        name="listing[country]"
+                        class="form-control"
+                        value="<%= listing.country %>"
+                        required
+                    >
+
+                    <div class="invalid-feedback">
+                        Please enter country.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Location -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    name="listing[location]"
+                    class="form-control"
+                    value="<%= listing.location %>"
+                    required
+                >
+
+                <div class="invalid-feedback">
+                    Please enter location.
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="d-flex gap-3">
+
+                <button
+                    class="btn btn-dark edit-btn"
+                >
+                    Update Listing
+                </button>
+
+                <a
+                    href="/listings/<%= listing._id %>"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

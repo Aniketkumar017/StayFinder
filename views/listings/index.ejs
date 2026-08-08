@@ -1,0 +1,323 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay">
+
+        <h1>Discover Your Next Stay</h1>
+
+        <p>
+
+            Explore unique homes, villas, cabins and apartments around the world.
+
+        </p>
+
+        <a href="#listings" class="btn hero-btn">
+
+            Explore Listings
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= CATEGORY FILTER ================= -->
+
+<%- include("../includes/filters.ejs") %>
+
+<!-- ================= SORT ================= -->
+
+<div class="container mb-4">
+
+    <form action="/listings" method="GET">
+
+        <% if(category){ %>
+
+            <input
+                type="hidden"
+                name="category"
+                value="<%= category %>"
+            >
+
+        <% } %>
+
+        <% if(q){ %>
+
+            <input
+                type="hidden"
+                name="q"
+                value="<%= q %>"
+            >
+
+        <% } %>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+
+                <select
+                    class="form-select"
+                    name="sort"
+                    onchange="this.form.submit()"
+                >
+
+                    <option value="" <%= !sort ? "selected" : "" %>>
+
+                        Sort By
+
+                    </option>
+
+                    <option
+                        value="new"
+                        <%= sort==="new" ? "selected" : "" %>
+                    >
+
+                        Newest
+
+                    </option>
+
+                    <option
+                        value="low"
+                        <%= sort==="low" ? "selected" : "" %>
+                    >
+
+                        Price : Low to High
+
+                    </option>
+
+                    <option
+                        value="high"
+                        <%= sort==="high" ? "selected" : "" %>
+                    >
+
+                        Price : High to Low
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ================= LISTINGS ================= -->
+
+<div class="container" id="listings">
+
+    <h2 class="fw-bold mb-4">
+
+        Popular Listings
+
+    </h2>
+
+    <% if(allListings.length === 0){ %>
+
+        <div class="text-center mt-5 mb-5">
+
+            <h2>😔</h2>
+
+            <h4>No Listings Found</h4>
+
+            <p class="text-muted">
+
+                Try searching with another keyword.
+
+            </p>
+
+            <a
+                href="/listings"
+                class="btn btn-dark"
+            >
+
+                Back to Listings
+
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+    <div class="row">
+
+        <% for(let listing of allListings){ %>
+
+        <%
+            let totalRating = 0;
+
+            if(listing.reviews){
+
+                listing.reviews.forEach(review=>{
+
+                    totalRating += review.rating;
+
+                });
+
+            }
+
+            let avgRating =
+                listing.reviews && listing.reviews.length
+                ? (totalRating/listing.reviews.length).toFixed(1)
+                : null;
+        %>
+
+        <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 mb-4">
+
+            <a
+                href="/listings/<%= listing._id %>"
+                class="listing-link"
+            >
+
+                <div class="card listing-card h-100">
+
+                    <img
+                        src="<%= listing.image.url %>"
+                        class="card-img-top"
+                        alt="Listing Image"
+                    >
+
+                    <div class="card-body">
+
+                        <div class="text-center position-relative">
+
+                            <h3 class="ms-3"><%= listing.title %></h3>
+
+                            <span
+                                style="position:absolute; top:0; right:0; font-size:22px;"
+                            >
+                            </span>
+
+                        </div>
+
+                        <p class="text-muted mt-2 mb-1">
+
+                            📍
+                            <%= listing.location %>,
+                            <%= listing.country %>
+
+                        </p>
+
+                        <p class="mb-2">
+
+                            <% if(avgRating){ %>
+
+                                ⭐ <%= avgRating %>
+
+                                (<%= listing.reviews.length %> Reviews)
+
+                            <% } else { %>
+
+                                <span class="text-muted">
+
+                                    New
+
+                                </span>
+
+                            <% } %>
+
+                        </p>
+
+                        <h5 class="fw-bold">
+
+                            ₹
+                            <%= listing.price.toLocaleString("en-IN") %>
+
+                            <span class="text-muted fs-6">
+
+                                / night
+
+                            </span>
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        <% } %>
+
+    </div>
+
+    <% } %>
+
+
+    <!-- ================= PAGINATION ================= -->
+
+<% if(totalPages > 1){ %>
+
+<div class="container mt-4 mb-5">
+
+    <nav>
+
+        <ul class="pagination justify-content-center">
+
+            <% if(currentPage > 1){ %>
+
+                <li class="page-item">
+
+                    <a
+                        class="page-link"
+                        href="/listings?page=<%= currentPage-1 %>&q=<%= q || '' %>&category=<%= category || '' %>&sort=<%= sort || '' %>"
+                    >
+
+                        Previous
+
+                    </a>
+
+                </li>
+
+            <% } %>
+
+            <% for(let i=1;i<=totalPages;i++){ %>
+
+                <li
+                    class="page-item <%= currentPage===i ? 'active' : '' %>"
+                >
+
+                    <a
+                        class="page-link"
+                        href="/listings?page=<%= i %>&q=<%= q || '' %>&category=<%= category || '' %>&sort=<%= sort || '' %>"
+                    >
+
+                        <%= i %>
+
+                    </a>
+
+                </li>
+
+            <% } %>
+
+            <% if(currentPage < totalPages){ %>
+
+                <li class="page-item">
+
+                    <a
+                        class="page-link"
+                        href="/listings?page=<%= currentPage+1 %>&q=<%= q || '' %>&category=<%= category || '' %>&sort=<%= sort || '' %>"
+                    >
+
+                        Next
+
+                    </a>
+
+                </li>
+
+            <% } %>
+
+        </ul>
+
+    </nav>
+
+</div>
+
+<% } %>
