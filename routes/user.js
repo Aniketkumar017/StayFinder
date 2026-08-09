@@ -20,6 +20,10 @@ router
     userController.login
   );
 
+router.get("/forgot-password", userController.renderForgotPassword);
+
+router.post("/forgot-password", userController.resetPassword);
+
 router.get("/logout", userController.logout);
 
 module.exports = router;

@@ -39,3 +39,50 @@ module.exports.logout = (req, res, next) => {
         res.redirect("/listings");
     });
 };
+
+
+module.exports.renderForgotPassword = (req, res) => {
+    res.render("users/forgotPassword.ejs");
+};
+
+
+module.exports.resetPassword = async (req, res) => {
+
+    const { username, newPassword, confirmPassword } = req.body;
+
+    if (!username || !newPassword || !confirmPassword) {
+
+        req.flash("error", "All fields are required!");
+
+        return res.redirect("/forgot-password");
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        req.flash("error", "Passwords do not match!");
+
+        return res.redirect("/forgot-password");
+    }
+
+    const user = await User.findOne({
+        username: username
+    });
+
+    if (!user) {
+
+        req.flash("error", "User not found!");
+
+        return res.redirect("/forgot-password");
+    }
+
+    await user.setPassword(newPassword);
+
+    await user.save();
+
+    req.flash(
+        "success",
+        "Password reset successfully! Please login."
+    );
+
+    res.redirect("/login");
+};
