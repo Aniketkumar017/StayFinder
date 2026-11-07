@@ -27,22 +27,21 @@ const hostRoutes = require("./routes/host.js");
 
 
 // ================= DATABASE =================
-// ================= DATABASE =================
 
 const MONGO_URL = process.env.MONGO_URL;
 
 async function main() {
+    if (!MONGO_URL) {
+        throw new Error("MONGO_URL is missing in .env file");
+    }
+
     await mongoose.connect(MONGO_URL);
+    console.log("Connected to MongoDB successfully!");
 }
 
-main()
-    .then(() => {
-        console.log("Connected to MongoDB");
-    })
-    .catch((err) => {
-        console.log(err);
-    });
-
+main().catch((err) => {
+    console.error("MongoDB Connection Error:", err);
+});
 
 // ================= APP CONFIG =================
 
